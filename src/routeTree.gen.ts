@@ -10,33 +10,145 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as VerifyRouteImport } from './routes/verify'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedFinalRouteImport } from './routes/_authenticated/final'
+import { Route as AuthenticatedTestUnitRouteImport } from './routes/_authenticated/test.$unit'
+import { Route as AuthenticatedUnitsIndexRouteImport } from './routes/_authenticated/units.index'
+import { Route as AuthenticatedUnitsUnitIndexRouteImport } from './routes/_authenticated/units.$unit.index'
+import { Route as AuthenticatedUnitsUnitSlugRouteImport } from './routes/_authenticated/units.$unit.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyRoute = VerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFinalRoute = AuthenticatedFinalRouteImport.update({
+  id: '/final',
+  path: '/final',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTestUnitRoute = AuthenticatedTestUnitRouteImport.update({
+  id: '/test/$unit',
+  path: '/test/$unit',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedUnitsIndexRoute = AuthenticatedUnitsIndexRouteImport.update({
+  id: '/units/',
+  path: '/units/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedUnitsUnitIndexRoute =
+  AuthenticatedUnitsUnitIndexRouteImport.update({
+    id: '/units/$unit/',
+    path: '/units/$unit/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedUnitsUnitSlugRoute =
+  AuthenticatedUnitsUnitSlugRouteImport.update({
+    id: '/units/$unit/$slug',
+    path: '/units/$unit/$slug',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/verify': typeof VerifyRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/final': typeof AuthenticatedFinalRoute
+  '/test/$unit': typeof AuthenticatedTestUnitRoute
+  '/units/': typeof AuthenticatedUnitsIndexRoute
+  '/units/$unit/$slug': typeof AuthenticatedUnitsUnitSlugRoute
+  '/units/$unit/': typeof AuthenticatedUnitsUnitIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/verify': typeof VerifyRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/final': typeof AuthenticatedFinalRoute
+  '/test/$unit': typeof AuthenticatedTestUnitRoute
+  '/units': typeof AuthenticatedUnitsIndexRoute
+  '/units/$unit/$slug': typeof AuthenticatedUnitsUnitSlugRoute
+  '/units/$unit': typeof AuthenticatedUnitsUnitIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/verify': typeof VerifyRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/final': typeof AuthenticatedFinalRoute
+  '/_authenticated/test/$unit': typeof AuthenticatedTestUnitRoute
+  '/_authenticated/units/': typeof AuthenticatedUnitsIndexRoute
+  '/_authenticated/units/$unit/$slug': typeof AuthenticatedUnitsUnitSlugRoute
+  '/_authenticated/units/$unit/': typeof AuthenticatedUnitsUnitIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/verify'
+    | '/dashboard'
+    | '/final'
+    | '/test/$unit'
+    | '/units/'
+    | '/units/$unit/$slug'
+    | '/units/$unit/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/verify'
+    | '/dashboard'
+    | '/final'
+    | '/test/$unit'
+    | '/units'
+    | '/units/$unit/$slug'
+    | '/units/$unit'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/verify'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/final'
+    | '/_authenticated/test/$unit'
+    | '/_authenticated/units/'
+    | '/_authenticated/units/$unit/$slug'
+    | '/_authenticated/units/$unit/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  VerifyRoute: typeof VerifyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +160,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify': {
+      id: '/verify'
+      path: '/verify'
+      fullPath: '/verify'
+      preLoaderRoute: typeof VerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/final': {
+      id: '/_authenticated/final'
+      path: '/final'
+      fullPath: '/final'
+      preLoaderRoute: typeof AuthenticatedFinalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/test/$unit': {
+      id: '/_authenticated/test/$unit'
+      path: '/test/$unit'
+      fullPath: '/test/$unit'
+      preLoaderRoute: typeof AuthenticatedTestUnitRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/units/': {
+      id: '/_authenticated/units/'
+      path: '/units'
+      fullPath: '/units/'
+      preLoaderRoute: typeof AuthenticatedUnitsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/units/$unit/': {
+      id: '/_authenticated/units/$unit/'
+      path: '/units/$unit'
+      fullPath: '/units/$unit/'
+      preLoaderRoute: typeof AuthenticatedUnitsUnitIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/units/$unit/$slug': {
+      id: '/_authenticated/units/$unit/$slug'
+      path: '/units/$unit/$slug'
+      fullPath: '/units/$unit/$slug'
+      preLoaderRoute: typeof AuthenticatedUnitsUnitSlugRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedFinalRoute: typeof AuthenticatedFinalRoute
+  AuthenticatedTestUnitRoute: typeof AuthenticatedTestUnitRoute
+  AuthenticatedUnitsIndexRoute: typeof AuthenticatedUnitsIndexRoute
+  AuthenticatedUnitsUnitSlugRoute: typeof AuthenticatedUnitsUnitSlugRoute
+  AuthenticatedUnitsUnitIndexRoute: typeof AuthenticatedUnitsUnitIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedFinalRoute: AuthenticatedFinalRoute,
+  AuthenticatedTestUnitRoute: AuthenticatedTestUnitRoute,
+  AuthenticatedUnitsIndexRoute: AuthenticatedUnitsIndexRoute,
+  AuthenticatedUnitsUnitSlugRoute: AuthenticatedUnitsUnitSlugRoute,
+  AuthenticatedUnitsUnitIndexRoute: AuthenticatedUnitsUnitIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  VerifyRoute: VerifyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
