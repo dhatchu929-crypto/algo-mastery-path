@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/results")({
       { property: "og:description", content: "Your full attempt history and scores." },
     ],
   }),
-  component: Results;
+  component: Results,
 });
 
 function Results() {
