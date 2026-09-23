@@ -13,10 +13,16 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as VerifyRouteImport } from './routes/verify'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedCertificateRouteImport } from './routes/_authenticated/certificate'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedFinalRouteImport } from './routes/_authenticated/final'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedResultsRouteImport } from './routes/_authenticated/results'
 import { Route as AuthenticatedTestUnitRouteImport } from './routes/_authenticated/test.$unit'
 import { Route as AuthenticatedUnitsIndexRouteImport } from './routes/_authenticated/units.index'
+import { Route as AuthenticatedReviewFinalAttemptRouteImport } from './routes/_authenticated/review.final.$attempt'
+import { Route as AuthenticatedReviewUnitAttemptRouteImport } from './routes/_authenticated/review.unit.$attempt'
 import { Route as AuthenticatedUnitsUnitIndexRouteImport } from './routes/_authenticated/units.$unit.index'
 import { Route as AuthenticatedUnitsUnitSlugRouteImport } from './routes/_authenticated/units.$unit.$slug'
 
@@ -39,6 +45,17 @@ const VerifyRoute = VerifyRouteImport.update({
   path: '/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCertificateRoute =
+  AuthenticatedCertificateRouteImport.update({
+    id: '/certificate',
+    path: '/certificate',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -47,6 +64,16 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
 const AuthenticatedFinalRoute = AuthenticatedFinalRouteImport.update({
   id: '/final',
   path: '/final',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedResultsRoute = AuthenticatedResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedTestUnitRoute = AuthenticatedTestUnitRouteImport.update({
@@ -59,6 +86,18 @@ const AuthenticatedUnitsIndexRoute = AuthenticatedUnitsIndexRouteImport.update({
   path: '/units/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedReviewFinalAttemptRoute =
+  AuthenticatedReviewFinalAttemptRouteImport.update({
+    id: '/review/final/$attempt',
+    path: '/review/final/$attempt',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReviewUnitAttemptRoute =
+  AuthenticatedReviewUnitAttemptRouteImport.update({
+    id: '/review/unit/$attempt',
+    path: '/review/unit/$attempt',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedUnitsUnitIndexRoute =
   AuthenticatedUnitsUnitIndexRouteImport.update({
     id: '/units/$unit/',
@@ -76,10 +115,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/verify': typeof VerifyRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/certificate': typeof AuthenticatedCertificateRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/final': typeof AuthenticatedFinalRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/results': typeof AuthenticatedResultsRoute
   '/test/$unit': typeof AuthenticatedTestUnitRoute
   '/units/': typeof AuthenticatedUnitsIndexRoute
+  '/review/final/$attempt': typeof AuthenticatedReviewFinalAttemptRoute
+  '/review/unit/$attempt': typeof AuthenticatedReviewUnitAttemptRoute
   '/units/$unit/$slug': typeof AuthenticatedUnitsUnitSlugRoute
   '/units/$unit/': typeof AuthenticatedUnitsUnitIndexRoute
 }
@@ -87,10 +132,16 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/verify': typeof VerifyRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/certificate': typeof AuthenticatedCertificateRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/final': typeof AuthenticatedFinalRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/results': typeof AuthenticatedResultsRoute
   '/test/$unit': typeof AuthenticatedTestUnitRoute
   '/units': typeof AuthenticatedUnitsIndexRoute
+  '/review/final/$attempt': typeof AuthenticatedReviewFinalAttemptRoute
+  '/review/unit/$attempt': typeof AuthenticatedReviewUnitAttemptRoute
   '/units/$unit/$slug': typeof AuthenticatedUnitsUnitSlugRoute
   '/units/$unit': typeof AuthenticatedUnitsUnitIndexRoute
 }
@@ -100,10 +151,16 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/verify': typeof VerifyRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/certificate': typeof AuthenticatedCertificateRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/final': typeof AuthenticatedFinalRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/results': typeof AuthenticatedResultsRoute
   '/_authenticated/test/$unit': typeof AuthenticatedTestUnitRoute
   '/_authenticated/units/': typeof AuthenticatedUnitsIndexRoute
+  '/_authenticated/review/final/$attempt': typeof AuthenticatedReviewFinalAttemptRoute
+  '/_authenticated/review/unit/$attempt': typeof AuthenticatedReviewUnitAttemptRoute
   '/_authenticated/units/$unit/$slug': typeof AuthenticatedUnitsUnitSlugRoute
   '/_authenticated/units/$unit/': typeof AuthenticatedUnitsUnitIndexRoute
 }
@@ -113,10 +170,16 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/verify'
+    | '/admin'
+    | '/certificate'
     | '/dashboard'
     | '/final'
+    | '/profile'
+    | '/results'
     | '/test/$unit'
     | '/units/'
+    | '/review/final/$attempt'
+    | '/review/unit/$attempt'
     | '/units/$unit/$slug'
     | '/units/$unit/'
   fileRoutesByTo: FileRoutesByTo
@@ -124,10 +187,16 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/verify'
+    | '/admin'
+    | '/certificate'
     | '/dashboard'
     | '/final'
+    | '/profile'
+    | '/results'
     | '/test/$unit'
     | '/units'
+    | '/review/final/$attempt'
+    | '/review/unit/$attempt'
     | '/units/$unit/$slug'
     | '/units/$unit'
   id:
@@ -136,10 +205,16 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/verify'
+    | '/_authenticated/admin'
+    | '/_authenticated/certificate'
     | '/_authenticated/dashboard'
     | '/_authenticated/final'
+    | '/_authenticated/profile'
+    | '/_authenticated/results'
     | '/_authenticated/test/$unit'
     | '/_authenticated/units/'
+    | '/_authenticated/review/final/$attempt'
+    | '/_authenticated/review/unit/$attempt'
     | '/_authenticated/units/$unit/$slug'
     | '/_authenticated/units/$unit/'
   fileRoutesById: FileRoutesById
@@ -181,6 +256,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/certificate': {
+      id: '/_authenticated/certificate'
+      path: '/certificate'
+      fullPath: '/certificate'
+      preLoaderRoute: typeof AuthenticatedCertificateRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -195,6 +284,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFinalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/results': {
+      id: '/_authenticated/results'
+      path: '/results'
+      fullPath: '/results'
+      preLoaderRoute: typeof AuthenticatedResultsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/test/$unit': {
       id: '/_authenticated/test/$unit'
       path: '/test/$unit'
@@ -207,6 +310,20 @@ declare module '@tanstack/react-router' {
       path: '/units'
       fullPath: '/units/'
       preLoaderRoute: typeof AuthenticatedUnitsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/review/final/$attempt': {
+      id: '/_authenticated/review/final/$attempt'
+      path: '/review/final/$attempt'
+      fullPath: '/review/final/$attempt'
+      preLoaderRoute: typeof AuthenticatedReviewFinalAttemptRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/review/unit/$attempt': {
+      id: '/_authenticated/review/unit/$attempt'
+      path: '/review/unit/$attempt'
+      fullPath: '/review/unit/$attempt'
+      preLoaderRoute: typeof AuthenticatedReviewUnitAttemptRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/units/$unit/': {
@@ -227,19 +344,31 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedCertificateRoute: typeof AuthenticatedCertificateRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedFinalRoute: typeof AuthenticatedFinalRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedResultsRoute: typeof AuthenticatedResultsRoute
   AuthenticatedTestUnitRoute: typeof AuthenticatedTestUnitRoute
   AuthenticatedUnitsIndexRoute: typeof AuthenticatedUnitsIndexRoute
+  AuthenticatedReviewFinalAttemptRoute: typeof AuthenticatedReviewFinalAttemptRoute
+  AuthenticatedReviewUnitAttemptRoute: typeof AuthenticatedReviewUnitAttemptRoute
   AuthenticatedUnitsUnitSlugRoute: typeof AuthenticatedUnitsUnitSlugRoute
   AuthenticatedUnitsUnitIndexRoute: typeof AuthenticatedUnitsUnitIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedCertificateRoute: AuthenticatedCertificateRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedFinalRoute: AuthenticatedFinalRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedResultsRoute: AuthenticatedResultsRoute,
   AuthenticatedTestUnitRoute: AuthenticatedTestUnitRoute,
   AuthenticatedUnitsIndexRoute: AuthenticatedUnitsIndexRoute,
+  AuthenticatedReviewFinalAttemptRoute: AuthenticatedReviewFinalAttemptRoute,
+  AuthenticatedReviewUnitAttemptRoute: AuthenticatedReviewUnitAttemptRoute,
   AuthenticatedUnitsUnitSlugRoute: AuthenticatedUnitsUnitSlugRoute,
   AuthenticatedUnitsUnitIndexRoute: AuthenticatedUnitsUnitIndexRoute,
 }
