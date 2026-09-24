@@ -186,7 +186,7 @@ export async function markTopicComplete(topicId: number, userId: string) {
 export async function fetchCertificate() {
   const { data, error } = await supabase
     .from("certificates")
-    .select("certificate_id, score, total, issued_at")
+    .select("certificate_id, score, total, completion_date")
     .maybeSingle();
   if (error) throw new Error(error.message);
   return data;

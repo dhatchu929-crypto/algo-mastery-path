@@ -94,7 +94,7 @@ function CertificatePage() {
 
         <div className="mt-10 grid gap-4 border-t border-hairline pt-6 text-left sm:grid-cols-3">
           <Meta label="Certificate ID" value={cert.certificate_id} />
-          <Meta label="Issued on" value={new Date(cert.issued_at).toLocaleDateString()} />
+          <Meta label="Issued on" value={new Date(cert.completion_date).toLocaleDateString()} />
           <Meta label="Verify at" value="/verify" />
         </div>
       </div>

@@ -26,9 +26,9 @@ export function AttemptReview({
       <PageHeading
         eyebrow={isFinal ? "Final assessment" : "Unit test"}
         title="Answer review"
-        description={
-          data ? `You answered ${correct} of ${data.length} questions correctly.` : undefined
-        }
+        {...(data
+          ? { description: `You answered ${correct} of ${data.length} questions correctly.` }
+          : {})}
         actions={
           <Link to="/results">
             <Button variant="outline" className="rounded-xl">
