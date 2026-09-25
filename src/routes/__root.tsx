@@ -110,6 +110,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <link rel="icon" href="/ChatGPT Image Sep 25, 2026, 05_05_11 AM.png" />
       </head>
       <body>
         {children}
