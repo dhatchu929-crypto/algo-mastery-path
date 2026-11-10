@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Award, Lock, Printer } from "lucide-react";
+import { useRef, useState } from "react";
+import { Award, Download, Lock, Printer } from "lucide-react";
 
 import { PageHeading } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
@@ -24,11 +25,35 @@ export const Route = createFileRoute("/_authenticated/certificate")({
 
 function CertificatePage() {
   const { profile } = useAuth();
+  const certRef = useRef<HTMLDivElement>(null);
+  const [busy, setBusy] = useState(false);
   const { data: progress } = useQuery({ queryKey: ["progress"], queryFn: fetchProgress });
   const { data: cert, isLoading } = useQuery({
     queryKey: ["certificate"],
     queryFn: fetchCertificate,
   });
+
+  async function downloadPdf() {
+    if (!certRef.current || !cert) return;
+    setBusy(true);
+    try {
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+        import("html2canvas-pro"),
+        import("jspdf"),
+      ]);
+      const canvas = await html2canvas(certRef.current, { scale: 2, backgroundColor: "#ffffff" });
+      const pdf = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
+      const pw = pdf.internal.pageSize.getWidth();
+      const ph = pdf.internal.pageSize.getHeight();
+      const ratio = Math.min((pw - 40) / canvas.width, (ph - 40) / canvas.height);
+      const w = canvas.width * ratio;
+      const h = canvas.height * ratio;
+      pdf.addImage(canvas.toDataURL("image/png"), "PNG", (pw - w) / 2, (ph - h) / 2, w, h);
+      pdf.save(`certificate-${cert.certificate_id}.pdf`);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   if (isLoading) return <p className="text-sm text-subtle">Loading…</p>;
 
@@ -61,13 +86,18 @@ function CertificatePage() {
         title="Your certificate"
         description="Print this page or share the certificate ID for verification."
         actions={
-          <Button onClick={() => window.print()} className="rounded-xl no-print">
-            <Printer className="size-4" /> Print
-          </Button>
+          <div className="flex gap-2 no-print">
+            <Button onClick={downloadPdf} disabled={busy} className="rounded-xl">
+              <Download className="size-4" /> {busy ? "Preparing…" : "Download PDF"}
+            </Button>
+            <Button variant="outline" onClick={() => window.print()} className="rounded-xl">
+              <Printer className="size-4" /> Print
+            </Button>
+          </div>
         }
       />
 
-      <div className="mx-auto max-w-3xl rounded-3xl border-[3px] border-brand/30 bg-card p-8 text-center ring-soft sm:p-12">
+      <div ref={certRef} className="mx-auto max-w-3xl rounded-3xl border-[3px] border-brand/30 bg-card p-8 text-center ring-soft sm:p-12">
         <span className="mx-auto grid size-14 place-items-center rounded-2xl gradient-chip text-brand-foreground">
           <Award className="size-7" />
         </span>
